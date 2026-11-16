@@ -13,4 +13,5 @@ class Book {
 
     public:
         void setBookDetails(string title, string author, string isbn, bool availability, int dateAdd);
+        void displayBookDetails();
 };

@@ -1,4 +1,5 @@
 #include "Book.h"
+#include <iomanip>
 
 void Book::setBookDetails(string title, string author, string isbn, bool availability, int dateAdd) {
     this->title = title;
@@ -6,4 +7,21 @@ void Book::setBookDetails(string title, string author, string isbn, bool availab
     this->isbn = isbn;
     this->availability = availability;
     this->dateAdd = dateAdd;
+}
+
+void Book::displayBookDetails() {
+    cout << "title: " << title << endl;
+    cout << "author: " << author << endl;
+    cout << "isbn: " << isbn << endl;
+
+    if (availability) {
+        cout << "availability: Available" << endl;
+    } else {
+        cout << "availability: Borrowed" << endl;
+    }
+
+    int year = dateAdd / 10000;
+    int month = (dateAdd / 100) % 100;
+    int day = dateAdd % 100;
+    cout << "dateAdd: " << year << "/" << setfill('0') << setw(2) << month << "/" << setw(2) << day  << endl;
 }
