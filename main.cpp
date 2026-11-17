@@ -16,6 +16,27 @@ int main() {
         allBooks[i].displayBookDetails();
         cout << endl;
     }
-    
+
+    cout << "------- Borrowing a Book -------" << endl;
+    if (allBooks [0].borrowBook()) {
+        cout << "Successfully borrowed: " << allBooks[0].getTitle() << endl;
+    } else {
+        cout << "Failed to borrow: " << allBooks[0].getTitle() << endl;
+    }
+    if (allBooks [0].borrowBook()) {
+        cout << "Successfully borrowed: " << allBooks[0].getTitle() << endl;
+    } else {
+        cout << "Failed to borrow: " << allBooks[0].getTitle() << endl;
+    }
+    if (allBooks [1].borrowBook()) {
+        cout << "Successfully borrowed: " << allBooks[1].getTitle() << endl;
+    } else {
+        cout << "Failed to borrow: " << allBooks[1].getTitle() << endl;
+    }
+    if (allBooks [1].returnBook()) {
+        cout << "Successfully returned: " << allBooks[1].getTitle() << endl;
+    } else {
+        cout << "Failed to return: " << allBooks[1].getTitle() << endl;
+    }
     return 0;
 }

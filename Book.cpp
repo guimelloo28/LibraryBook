@@ -25,3 +25,24 @@ void Book::displayBookDetails() {
     int day = dateAdd % 100;
     cout << "dateAdd: " << year << "/" << setfill('0') << setw(2) << month << "/" << setw(2) << day  << endl;
 }
+    bool Book::borrowBook() {
+        if (availability == true) {
+            availability = false;
+            return true;
+        }  
+        return false;
+    }
+    bool Book::returnBook() {
+        if (availability == false) {
+            availability = true;
+            return true;
+        }
+        return false;
+        }
+        string Book::getISBN() {
+            return isbn;
+        }
+        string Book::getTitle() {
+            return title;
+        }
+    
