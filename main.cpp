@@ -38,5 +38,14 @@ int main() {
     } else {
         cout << "Failed to return: " << allBooks[1].getTitle() << endl;
     }
+    cout << "------- Sorted Books by ISBN -------" << endl;
+    allBooks[0].sortBookData(allBooks, 5);
+    for (int i = 0; i < 5; i++) {
+        allBooks[i].displayBookDetails();
+        cout << endl;
+    }
+    
     return 0;
+
+    
 }
