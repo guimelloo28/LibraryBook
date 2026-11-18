@@ -16,34 +16,47 @@ int main() {
         allBooks[i].displayBookDetails();
         cout << endl;
     }
-
-    cout << "------- Borrowing a Book -------" << endl;
-    if (allBooks [0].borrowBook()) {
-        cout << "Successfully borrowed: " << allBooks[0].getTitle() << endl;
-    } else {
-        cout << "Failed to borrow: " << allBooks[0].getTitle() << endl;
-    }
-    if (allBooks [0].borrowBook()) {
-        cout << "Successfully borrowed: " << allBooks[0].getTitle() << endl;
-    } else {
-        cout << "Failed to borrow: " << allBooks[0].getTitle() << endl;
-    }
-    if (allBooks [1].borrowBook()) {
-        cout << "Successfully borrowed: " << allBooks[1].getTitle() << endl;
-    } else {
-        cout << "Failed to borrow: " << allBooks[1].getTitle() << endl;
-    }
-    if (allBooks [1].returnBook()) {
-        cout << "Successfully returned: " << allBooks[1].getTitle() << endl;
-    } else {
-        cout << "Failed to return: " << allBooks[1].getTitle() << endl;
-    }
     cout << "------- Sorted Books by ISBN -------" << endl;
     allBooks[0].sortBookData(allBooks, 5);
     for (int i = 0; i < 5; i++) {
         allBooks[i].displayBookDetails();
         cout << endl;
     }
+
+    cout << "------- Sorted Books by ISBN -------" << endl;
+    allBooks[0].sortBookData(allBooks, 5);
+    for (int i = 0; i < 5; i++) {
+        allBooks[i].displayBookDetails();
+        cout << endl;
+    }
+        string isbnInput;
+    bool keepGoing = true;
+
+    while (keepGoing == true) {
+        cout << "Enter the ISBN of the book to borrow (0 to exit): ";
+        cin >> isbnInput;
+
+        if (isbnInput == "0") {
+            keepGoing = false;
+        } else {
+            bool found = false;
+            for (int i = 0; i < 5; i++) {
+                if (allBooks[i].getISBN() == isbnInput) {
+                    found = true;
+                    if (allBooks[i].borrowBook()) {
+                    cout << "Successfully borrowed: " << allBooks[i].getTitle() << endl;
+                    } else {
+                    cout << "Failed to borrow: " << allBooks[i].getTitle() << " it is unavailable." << endl;
+                    }
+                }
+            }
+            if (found == false) {
+                cout << "Book not found." << endl;
+                
+            }
+        }
+    }
+    cout << "Goodbye" << endl;
     
     return 0;
 
