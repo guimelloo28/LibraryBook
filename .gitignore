@@ -4,6 +4,7 @@ a.out
 *.o
 *.exe
 *.dSYM/
+test_app
 
 # macOS
 .DS_Store
