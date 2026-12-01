@@ -38,5 +38,8 @@ int main () {
     bad3.displayBookDetails(); 
     cout << endl;
 
+   // Book bad4;
+//bad4.setBookDetails("Test", "Author", 9780743273565, true, 20260115);
+
     return 0;
 }
