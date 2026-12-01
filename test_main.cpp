@@ -1,7 +1,9 @@
+//introduction to the program
 #include <iostream>
 #include "Book.h"
 using namespace std;
 
+// Function to display the books in the array
 void showBooks(Book books[], int size) {
     for (int i = 0; i < size; i++) {
         cout << books[i].getTitle() << " - " << books[i].getISBN() << endl;
@@ -10,6 +12,7 @@ void showBooks(Book books[], int size) {
 
 int main () {
 
+    //Test 1: create three books with correct information
     cout << "------- Correct initialisation -------" << endl;
 
     Book book1;
@@ -27,6 +30,7 @@ int main () {
     book3.displayBookDetails();
     cout << endl;
 
+    //Test 2: cases with incorrect initialisation of books
     cout << "------- Incorrect initialisation -------" << endl;
 
    Book bad1;
@@ -44,9 +48,10 @@ int main () {
     bad3.displayBookDetails(); 
     cout << endl;
 
-   // Book bad4;
-//bad4.setBookDetails("Test", "Author", 9780743273565, true, 20260115);
+    // Book bad4;
+    //bad4.setBookDetails("Test", "Author", 9780743273565, true, 20260115);
 
+    // test cases sorting the books in ascending
         cout << "------- Sorting: ascending order added -------" << endl;
     Book ascending[3];
     ascending[0].setBookDetails("To Kill a Mockingbird", "Harper Lee", "9780061120084", false, 20260305);
@@ -59,6 +64,7 @@ int main () {
     showBooks(ascending, 3);
     cout << endl;
 
+    //test cases sorting the books in descending order
     cout << "------- Sorting: descending order added -------" << endl;
     Book descending[3];
     descending[0].setBookDetails("The Great Gatsby", "F. Scott Fitzgerald", "9780743273565", true, 20260115);
@@ -71,6 +77,7 @@ int main () {
     showBooks(descending, 3);
     cout << endl;
 
+    //test cases sorting the books in mixed order
     cout << "------- Sorting: mixed order added -------" << endl;
     Book mixed[3];
     mixed[0].setBookDetails("1984", "George Orwell", "9780451524935", true, 20260210);
@@ -82,6 +89,6 @@ int main () {
     cout << "After sorting:" << endl;
     showBooks(mixed, 3);
     cout << endl;
-    
+
     return 0;
 }

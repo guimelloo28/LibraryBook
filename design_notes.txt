@@ -1,0 +1,23 @@
+
+Book.h
+Declares the Book class. It lists the data a book has (title, author, ISBN, availability and date added) and the functions it can use.
+
+Book.cpp
+Contains the code of the functions declared in Book.h, such as setting the book details, displaying them, borrowing, returning and sorting.
+
+main.cpp
+The library application. It creates the books, sorts them by ISBN and lets the user borrow a book by typing its ISBN.
+
+test_main.cpp
+This application tests the Book class and the sort function. It checks books created with correct and incorrect information, and sorts three arrays of books (ascending, descending and mixed order).
+
+How to compile and run
+
+main application:
+g++ -std=c++17 Book.cpp main.cpp -o main
+./main
+
+Test system:
+g++ -std=c++17 Book.cpp test_main.cpp -o test_app
+./test_app
+
